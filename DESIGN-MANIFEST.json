@@ -1,0 +1,304 @@
+{
+  "schema": "open-design.design-manifest.v1",
+  "title": "d8b787d9-33a1-4793-a7c2-ead2212d1f0b",
+  "entryFile": "index.html",
+  "sourceFiles": {
+    "all": [
+      "index.html",
+      "mqhf43md-logo.png",
+      "mqhf6p9p-image.png",
+      "mqhfuyyo-image.png",
+      "mqhg0m8e-image.png",
+      "mqhhwre2-image.png",
+      "mrjiomlv-image.png",
+      "mrjiywrq-image.png",
+      "mrjiz4sg-image.png",
+      "mrjj1mcj-image.png",
+      "mrjj3aot-image.png",
+      "mrjj61a6-image.png",
+      "mrjjn2ra-image.png",
+      "mrjjtk69-image.png",
+      "mrjjts3g-image.png",
+      "mrjju7r3-image.png",
+      "mrjjwb38-image.png",
+      "mrjjzko3-image.png",
+      "mrjk5a5f-image.png",
+      "mrjkffi3-image.png",
+      "mrjkifot-image.png",
+      "mrjkklxx-image.png",
+      "mrjkm8qv-image.png",
+      "mrjkprg6-0_Molecule_Cluster_1920x1080.mp4",
+      "mrjkucz6-image.png",
+      "mrjkxzlw-image.png",
+      "mrjl7m11-image.png",
+      "mrjokmsq-image.png",
+      "mrjokmth-image.png",
+      "mrjyba33-image.png",
+      "mrjyf6cd-image.png",
+      "mrjyhhia-image.png",
+      "mrjz625o-image.png",
+      "mrjzoapt-image.png",
+      "mrk071it-image.png",
+      "mrk179ic-image.png",
+      "mrk2xrt9-image.png",
+      "mrk30m0q-image.png",
+      "mrk35g9c-6519373_Abstract_Background_1920x1080.mp4",
+      "mrk39973-0_Scientist_Research_3840x2160.mp4",
+      "mrk3dgp0-logo-horizontal.png",
+      "mrk3lyjq-image.png",
+      "mrk3mmp9-image.png",
+      "mrk3ne39-image.png",
+      "mrk3ro9i-image.png",
+      "mrk3tfr5-image.png",
+      "mrk3wrnp-front-view-young-female-with-fit-body-shirt-jeans-white-wall.jpg",
+      "mrk3xz49-beautiful-young-woman-trying-beauty-products.jpg",
+      "mrk3zypc-woman-with-red-hair-is-standing-front-white-background.jpg",
+      "mrk4165r-full-shot-senior-couple-seaside.jpg",
+      "mrk42yi8-people-doing-sport-gym.jpg",
+      "mrk447w2-man-woman-are-walking-down-street-both-wearing-black-blue-shorts.jpg",
+      "mrk46uep-image.png",
+      "mrktcw0t-image.png",
+      "mrkv2twu-back.png",
+      "mrkv35qb-image.png",
+      "mrkvbzhg-image.png",
+      "mrkvcihx-image.png",
+      "mrkvd0e6-image.png",
+      "mrkvd6g9-image.png",
+      "mrkvw5g1-image.png",
+      "mrkvx9jz-image.png",
+      "mrkw1hi8-image.png",
+      "mrkw3ytq-image.png",
+      "mrkwfcjf-image.png",
+      "zenthera-biopharma-site.html"
+    ],
+    "html": [
+      "index.html",
+      "zenthera-biopharma-site.html"
+    ],
+    "css": [],
+    "scriptsAndComponents": [],
+    "assets": [
+      "mqhf43md-logo.png",
+      "mqhf6p9p-image.png",
+      "mqhfuyyo-image.png",
+      "mqhg0m8e-image.png",
+      "mqhhwre2-image.png",
+      "mrjiomlv-image.png",
+      "mrjiywrq-image.png",
+      "mrjiz4sg-image.png",
+      "mrjj1mcj-image.png",
+      "mrjj3aot-image.png",
+      "mrjj61a6-image.png",
+      "mrjjn2ra-image.png",
+      "mrjjtk69-image.png",
+      "mrjjts3g-image.png",
+      "mrjju7r3-image.png",
+      "mrjjwb38-image.png",
+      "mrjjzko3-image.png",
+      "mrjk5a5f-image.png",
+      "mrjkffi3-image.png",
+      "mrjkifot-image.png",
+      "mrjkklxx-image.png",
+      "mrjkm8qv-image.png",
+      "mrjkprg6-0_Molecule_Cluster_1920x1080.mp4",
+      "mrjkucz6-image.png",
+      "mrjkxzlw-image.png",
+      "mrjl7m11-image.png",
+      "mrjokmsq-image.png",
+      "mrjokmth-image.png",
+      "mrjyba33-image.png",
+      "mrjyf6cd-image.png",
+      "mrjyhhia-image.png",
+      "mrjz625o-image.png",
+      "mrjzoapt-image.png",
+      "mrk071it-image.png",
+      "mrk179ic-image.png",
+      "mrk2xrt9-image.png",
+      "mrk30m0q-image.png",
+      "mrk35g9c-6519373_Abstract_Background_1920x1080.mp4",
+      "mrk39973-0_Scientist_Research_3840x2160.mp4",
+      "mrk3dgp0-logo-horizontal.png",
+      "mrk3lyjq-image.png",
+      "mrk3mmp9-image.png",
+      "mrk3ne39-image.png",
+      "mrk3ro9i-image.png",
+      "mrk3tfr5-image.png",
+      "mrk3wrnp-front-view-young-female-with-fit-body-shirt-jeans-white-wall.jpg",
+      "mrk3xz49-beautiful-young-woman-trying-beauty-products.jpg",
+      "mrk3zypc-woman-with-red-hair-is-standing-front-white-background.jpg",
+      "mrk4165r-full-shot-senior-couple-seaside.jpg",
+      "mrk42yi8-people-doing-sport-gym.jpg",
+      "mrk447w2-man-woman-are-walking-down-street-both-wearing-black-blue-shorts.jpg",
+      "mrk46uep-image.png",
+      "mrktcw0t-image.png",
+      "mrkv2twu-back.png",
+      "mrkv35qb-image.png",
+      "mrkvbzhg-image.png",
+      "mrkvcihx-image.png",
+      "mrkvd0e6-image.png",
+      "mrkvd6g9-image.png",
+      "mrkvw5g1-image.png",
+      "mrkvx9jz-image.png",
+      "mrkw1hi8-image.png",
+      "mrkw3ytq-image.png",
+      "mrkwfcjf-image.png"
+    ]
+  },
+  "screens": [
+    {
+      "file": "index.html",
+      "role": "launcher-overview",
+      "implementationNote": "Use this as the navigation/overview entry only; implement each linked screen file as its own route/surface."
+    },
+    {
+      "file": "zenthera-biopharma-site.html",
+      "role": "screen",
+      "implementationNote": "Preserve visual hierarchy, responsive behavior, and interactive states from this screen."
+    }
+  ],
+  "screenFilePolicy": {
+    "mode": "screen-file-first",
+    "entryFileRole": "launcher-overview",
+    "rules": [
+      "Each distinct user-facing screen or surface must be delivered and implemented as its own file/route.",
+      "If a landing page is present or requested, keep it in landing.html and do not merge it into the product app screen.",
+      "When multiple HTML screens exist, index.html is a launcher/overview only; it must not be treated as the combined final UI.",
+      "Keep product app screens, landing pages, platform screens, and OS widget surfaces separate in production code."
+    ]
+  },
+  "appModules": [
+    "Identify domain-specific in-app modules from the exported UI; do not reduce them to generic cards.",
+    "For each major module, implement purpose, default/loading/empty/error/success states, and responsive behavior.",
+    "Keep app modules separate from OS home-screen widgets in the production component model."
+  ],
+  "osWidgets": [
+    "If the export includes home-screen, lock-screen, Live Activity, tablet glance, or Android widget surfaces, implement them as platform quick-access surfaces outside the app UI.",
+    "If none are present, do not invent OS widgets unless the product requirements request them."
+  ],
+  "landingPage": {
+    "detection": "Inspect files and screen names for a marketing/landing page surface. If present, keep it separate from product app screens.",
+    "requiredSections": [
+      "hero",
+      "value props",
+      "product proof/screenshots",
+      "feature proof",
+      "CTA"
+    ]
+  },
+  "tokens": {
+    "source": [
+      "index.html"
+    ],
+    "required": [
+      "background",
+      "surface",
+      "foreground",
+      "muted text",
+      "border",
+      "accent",
+      "radius",
+      "shadow",
+      "spacing",
+      "type scale",
+      "motion"
+    ],
+    "note": "Extract/freeze tokens before framework implementation so coding tools do not substitute default theme colors or typography."
+  },
+  "interactions": {
+    "source": [
+      "index.html"
+    ],
+    "requiredStates": [
+      "default",
+      "hover",
+      "focus",
+      "active",
+      "disabled",
+      "loading",
+      "empty",
+      "error",
+      "success"
+    ],
+    "requiredBehaviors": [
+      "forms/validation where present",
+      "tabs/filters where present",
+      "dialogs/sheets/drawers where present",
+      "copy/generate/share actions where present",
+      "player or quick controls where present"
+    ],
+    "note": "If the prototype is static, derive missing behavior from visible controls and document it before coding."
+  },
+  "responsiveViewports": [
+    {
+      "name": "mobile-compact",
+      "width": 360,
+      "height": 800,
+      "category": "mobile",
+      "mustAvoidHorizontalScroll": true
+    },
+    {
+      "name": "mobile-standard",
+      "width": 390,
+      "height": 844,
+      "category": "mobile",
+      "mustAvoidHorizontalScroll": true
+    },
+    {
+      "name": "mobile-large",
+      "width": 430,
+      "height": 932,
+      "category": "mobile",
+      "mustAvoidHorizontalScroll": true
+    },
+    {
+      "name": "foldable-small-tablet",
+      "width": 600,
+      "height": 960,
+      "category": "foldable-tablet",
+      "mustAvoidHorizontalScroll": true
+    },
+    {
+      "name": "tablet-portrait",
+      "width": 820,
+      "height": 1180,
+      "category": "tablet",
+      "mustAvoidHorizontalScroll": true
+    },
+    {
+      "name": "tablet-landscape",
+      "width": 1024,
+      "height": 768,
+      "category": "tablet",
+      "mustAvoidHorizontalScroll": true
+    },
+    {
+      "name": "laptop",
+      "width": 1366,
+      "height": 768,
+      "category": "desktop",
+      "mustAvoidHorizontalScroll": true
+    },
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "category": "desktop",
+      "mustAvoidHorizontalScroll": true
+    },
+    {
+      "name": "wide",
+      "width": 1920,
+      "height": 1080,
+      "category": "wide",
+      "mustAvoidHorizontalScroll": true
+    }
+  ],
+  "implementationChecklist": [
+    "Open entryFile first and map screens, modules, tokens, and interactions.",
+    "Extract tokens before writing framework components.",
+    "Implement app-specific modules with real states instead of generic card grids.",
+    "Preserve or rebuild JS interactions for meaningful UX actions.",
+    "Validate screenshots at desktop/tablet/mobile viewports with no horizontal overflow.",
+    "Keep landing pages, in-app modules, and OS widgets as separate implementation surfaces."
+  ]
+}

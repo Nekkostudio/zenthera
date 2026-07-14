@@ -1,0 +1,708 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Zenthera Biopharma — biotecnologia aplicada à longevidade, performance e bem-estar. Ciência. Evolução. Longevidade.">
+  <title>Zenthera Biopharma — Ciência. Evolução. Longevidade.</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400;500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================================================================
+       TOKENS
+    ================================================================ */
+    :root {
+      --bg:           #0A0E14;
+      --bg-deep:      #060A10;
+      --surface:      #0D1828;
+      --card:         #0F1E30;
+      --card-hover:   #122035;
+      --fg:           #FFFFFF;
+      --fg-2:         #A8C8E8;
+      --fg-3:         #5A7FA0;
+      --accent:       #297BE8;
+      --accent-dim:   rgba(41, 123, 232, 0.10);
+      --accent-glow:  rgba(41, 123, 232, 0.22);
+      --border:       rgba(41, 123, 232, 0.10);
+      --border-mid:   rgba(168, 200, 232, 0.16);
+      --r:            10px;
+      --r-lg:         16px;
+      --max-w:        1200px;
+      --section-py:   clamp(64px, 8vw, 120px);
+      --font-display: 'Raleway', 'Plus Jakarta Sans', -apple-system, system-ui, sans-serif;
+      --font-body:    'Montserrat', -apple-system, system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--accent); text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+    .container {
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: clamp(16px, 4vw, 48px);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 24px;
+      border-radius: var(--r);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, box-shadow 0.2s, color 0.2s;
+      text-decoration: none;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary:hover { background: #69A3EF; border-color: #69A3EF; box-shadow: 0 0 28px var(--accent-glow); color: #fff; }
+    .btn-outline { background: transparent; color: var(--fg); border-color: var(--border-mid); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .section-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 300;
+      letter-spacing: 0.02em;
+      color: var(--fg);
+      line-height: 1.15;
+    }
+    .section-body {
+      font-size: clamp(15px, 1.3vw, 17px);
+      color: var(--fg-2);
+      line-height: 1.75;
+    }
+
+    .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.08s; }
+    .d2 { transition-delay: 0.16s; }
+    .d3 { transition-delay: 0.24s; }
+    .d4 { transition-delay: 0.32s; }
+    .d5 { transition-delay: 0.40s; }
+
+    /* HEADER */
+    #site-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding-block: 14px;
+      background: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background 0.35s, border-color 0.35s, backdrop-filter 0.35s;
+    }
+    #site-header.scrolled {
+      background: rgba(10, 14, 20, 0.38);
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .logo-img { height: 34px; width: auto; }
+    .main-nav { display: flex; align-items: center; gap: 28px; }
+    .main-nav a { color: var(--fg-2); font-size: 12px; font-weight: 600; letter-spacing: 0.10em; text-transform: uppercase; transition: color 0.2s; }
+    .main-nav a:hover { color: var(--fg); }
+    .burger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .burger span { display: block; width: 22px; height: 2px; background: var(--fg-2); border-radius: 2px; }
+
+    .mobile-nav-overlay {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: rgba(6, 10, 16, 0.98);
+      flex-direction: column; align-items: center; justify-content: center; gap: 36px;
+    }
+    .mobile-nav-overlay.open { display: flex; }
+    .mobile-nav-overlay a { font-family: var(--font-display); font-size: 26px; font-weight: 300; color: var(--fg); }
+    .mobile-nav-overlay a:hover { color: var(--accent); }
+    .close-btn { position: absolute; top: 18px; right: 22px; background: none; border: none; color: var(--fg-3); font-size: 30px; line-height: 1; cursor: pointer; }
+
+    /* HERO */
+    #hero { position: relative; isolation: isolate; min-height: 100svh; padding-bottom: 260px; display: flex; align-items: center; overflow: hidden; }
+    #hero > .container { width: 100%; }
+    .hero-bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.5; pointer-events: none; z-index: 0; }
+    #hero::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+      background: radial-gradient(ellipse 60% 70% at 80% 40%, rgba(41,123,232,0.04) 0%, transparent 65%);
+    }
+    .hero-content { position: relative; z-index: 2; padding-block: clamp(100px,14vh,140px) clamp(60px,8vh,100px); max-width: 760px; }
+    .hero-eyebrow { display: flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 28px; }
+    .hero-eyebrow::before { content: ''; display: block; width: 36px; height: 1px; background: var(--accent); flex-shrink: 0; }
+    .hero-h1 { font-family: var(--font-display); font-size: clamp(38px,5.8vw,72px); font-weight: 300; letter-spacing: 0.02em; line-height: 1.06; color: var(--fg); margin-bottom: 28px; }
+    .hero-h1 em { font-style: normal; color: var(--accent); }
+    .hero-h1-mobile { display: none; }
+    .hero-h1-desktop .nowrap { white-space: nowrap; }
+    .hero-sub { font-size: clamp(15px,1.4vw,18px); color: #fff; line-height: 1.75; max-width: 560px; margin-bottom: 44px; }
+    .sub-mobile-br { display: none; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-ctas .btn { flex: 1; min-width: 200px; text-align: center; }
+    .hero-ctas .btn-primary,
+    .hero-ctas .btn-primary:hover { color: #fff; }
+
+    /* PILARES — faixa em marquee */
+    #pilares { padding-block: 34px; overflow: hidden; margin-top: -260px; background: transparent; position: relative; z-index: 2; }
+    .pilares-marquee { display: flex; align-items: center; width: 100%; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+    .pilares-track { display: flex; flex-shrink: 0; gap: 56px; animation: pilares-scroll 32s linear infinite; }
+    .pilar { display: flex; flex-direction: column; align-items: flex-start; flex-shrink: 0; gap: 4px; white-space: normal; text-align: left; }
+    .pilar-name { font-family: var(--font-display); font-size: 15px; font-weight: 500; color: var(--fg); letter-spacing: 0.04em; white-space: nowrap; }
+    .pilar-desc { font-size: 12px; color: var(--fg-2); white-space: nowrap; line-height: 1.4; }
+    .pilar-desc .nowrap { white-space: nowrap; }
+    @keyframes pilares-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    #pilares:hover .pilares-track { animation-play-state: paused; }
+    @media (prefers-reduced-motion: reduce) { .pilares-track { animation: none; } .pilares-marquee { overflow-x: auto; } }
+
+    /* SOBRE */
+    #sobre {
+      position: relative;
+      z-index: 3;
+      padding-block: var(--section-py);
+      background: #0E2A52 url("mrkv2twu-back.png") center center / cover no-repeat;
+    }
+    #sobre .section-h2 { color: #FFFFFF; }
+    #sobre .section-body { color: #FFFFFF; }
+    #sobre .section-label { color: #FFFFFF; }
+    .sobre-grid { display: grid; grid-template-columns: 1fr; }
+    .sobre-grid > div { max-width: 760px; }
+
+    /* PRODUTOS */
+    #produtos { padding-block: var(--section-py); background: var(--surface); }
+    .section-header { text-align: center; margin-bottom: 56px; }
+    .section-header .section-h2 { margin-top: 8px; }
+    .products-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; }
+    .product-card { background: var(--card); padding: 32px 28px; display: flex; flex-direction: column; gap: 10px; transition: background 0.22s; }
+    .product-card:hover { background: var(--card-hover); }
+    .product-image { margin: -32px -28px 6px; aspect-ratio: 4/3; background: linear-gradient(155deg, color-mix(in oklab, var(--accent) 10%, var(--card)), var(--card) 70%); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--fg-3); overflow: hidden; }
+    .product-image svg { width: 34px; height: 34px; opacity: 0.55; }
+    .product-image img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .product-num { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
+    .product-name { font-family: var(--font-display); font-size: 19px; font-weight: 300; color: var(--fg); letter-spacing: 0.04em; }
+    .product-tagline { font-size: 13px; color: var(--fg-2); line-height: 1.55; }
+    .product-compounds { font-size: 12px; color: var(--fg-3); line-height: 1.6; margin-top: auto; padding-top: 8px; }
+    .product-compounds strong { color: var(--fg-2); font-weight: 500; }
+    .product-footnote { font-size: 10px; font-style: italic; color: var(--fg-3); border-top: 1px solid var(--border); padding-top: 12px; margin-top: 4px; line-height: 1.5; }
+
+    /* DIFERENCIAIS */
+    #diferenciais { padding-block: var(--section-py); background: #0E2A52 url("mrkv2twu-back.png") center center / cover no-repeat; }
+    #diferenciais .section-label,
+    #diferenciais .section-h2 { color: #FFFFFF; }
+    .diff-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 56px; }
+    .diff-card { padding: 28px; background: var(--card); border: 1px solid var(--border); border-radius: var(--r); display: flex; flex-direction: column; gap: 12px; transition: border-color 0.25s, transform 0.25s; }
+    .diff-card:hover { border-color: rgba(41,123,232,0.35); transform: translateY(-4px); }
+    .diff-icon { width: 40px; height: 40px; border-radius: 50%; background: var(--accent-dim); border: 1px solid rgba(41,123,232,0.2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .diff-icon svg { width: 17px; height: 17px; stroke: var(--accent); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .diff-title { font-family: var(--font-display); font-size: 15px; font-weight: 400; color: var(--fg); line-height: 1.3; }
+    .diff-body { font-size: 13px; color: var(--fg-2); line-height: 1.65; }
+
+    /* CIÊNCIA */
+    #ciencia { padding-block: var(--section-py); background: var(--surface); }
+    .ciencia-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(48px,6vw,96px); align-items: start; }
+    .ciencia-values-list { list-style: none; display: flex; flex-direction: column; gap: 16px; align-self: center; }
+    .ciencia-values-list li { display: flex; align-items: center; gap: 14px; font-size: clamp(14px,1.2vw,16px); color: var(--fg-2); line-height: 1.55; }
+    .ciencia-values-list li::before { content: ''; display: block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .stat-card { padding: 28px 24px; background: var(--card); border: 1px solid var(--border); border-radius: var(--r); text-align: center; }
+    .stat-num { display: block; font-family: var(--font-display); font-size: clamp(32px,3vw,48px); font-weight: 200; color: var(--accent); letter-spacing: 0.04em; line-height: 1; margin-bottom: 10px; }
+    .stat-label { font-size: 11px; font-weight: 600; letter-spacing: 0.10em; text-transform: uppercase; color: var(--fg-3); }
+    .stat-card.brand-card { background: linear-gradient(135deg, rgba(41,123,232,0.08) 0%, transparent 70%); border-color: rgba(41,123,232,0.2); }
+    .stat-card.brand-card .stat-num { font-size: clamp(16px,1.6vw,22px); letter-spacing: 0.04em; line-height: 1.3; color: var(--fg); }
+
+    /* MISSÃO / MICRO-SECTIONS */
+    #missao { padding-block: var(--section-py); background: #0E2A52 url("mrkv2twu-back.png") center center / cover no-repeat; }
+    .mvv-micro { display: grid; grid-template-columns: 80px 220px minmax(0,1fr); align-items: start; gap: 0 48px; padding-block: clamp(36px,4vw,60px); border-top: 1px solid var(--border); }
+    .mvv-micro:last-child { border-bottom: 1px solid var(--border); }
+    .mvv-num { font-family: var(--font-display); font-size: clamp(42px,5vw,64px); font-weight: 200; color: var(--accent); opacity: 0.35; line-height: 1; padding-top: 4px; letter-spacing: -0.04em; }
+    .mvv-title { font-family: var(--font-display); font-size: clamp(20px,2vw,26px); font-weight: 300; color: var(--fg); letter-spacing: 0.02em; padding-top: 6px; }
+    .mvv-body { min-width: 0; }
+    .mvv-text { font-size: 15px; color: var(--fg-2); line-height: 1.75; }
+    .mvv-head { display: contents; }
+
+    /* MVV carousel */
+    .mvv-card { position: relative; max-width: 100%; overflow: hidden; background: var(--card); border: 1px solid var(--border); border-radius: var(--r); padding: 44px 28px 28px; }
+    .mvv-card-dots { position: absolute; top: 20px; left: 22px; display: flex; gap: 6px; }
+    .mvv-card-dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .mvv-card-dots span:nth-child(2) { opacity: 0.55; }
+    .mvv-card-dots span:nth-child(3) { opacity: 0.28; }
+    .mvv-carousel { position: relative; width: 100%; max-width: 100%; }
+    .mvv-slides { display: grid; width: 100%; }
+    .mvv-slide { grid-area: 1 / 1; width: 100%; min-width: 0; max-width: 100%; opacity: 0; filter: blur(18px); transition: opacity 0.9s ease, filter 0.9s ease; pointer-events: none; }
+    .mvv-slide.active { opacity: 1; filter: blur(0); pointer-events: auto; position: relative; z-index: 1; }
+    @media (prefers-reduced-motion: reduce) { .mvv-slide { transition: opacity 0.01ms linear; filter: none !important; } }
+    .mvv-dots { display: flex; gap: 7px; margin-top: 18px; }
+    .mvv-dot { width: 6px; height: 6px; padding: 0; border-radius: 50%; border: none; background: var(--border); cursor: pointer; transition: background 0.3s ease, width 0.3s ease, border-radius 0.3s ease; }
+    .mvv-dot.active { width: 18px; border-radius: 3px; background: var(--accent); }
+    .mvv-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* CTA FINAL */
+    #cta-final { padding-block: var(--section-py); text-align: center; position: relative; overflow: hidden; isolation: isolate; background: #0E2A52; }
+    .cta-bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.45; pointer-events: none; z-index: 0; }
+    .cta-content { position: relative; z-index: 2; }
+    .cta-h2 { font-family: var(--font-display); font-size: clamp(32px,5vw,60px); font-weight: 300; letter-spacing: 0.02em; margin-bottom: 16px; }
+    .cta-sub { font-size: clamp(15px,1.4vw,18px); color: #fff; max-width: 440px; margin-inline: auto; margin-bottom: 44px; line-height: 1.7; }
+
+    /* FOOTER */
+    footer { background: #0E2A52 url("mrkv2twu-back.png") center center / cover no-repeat; padding-block: 44px 32px; }
+    .footer-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; padding-bottom: 28px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+    .footer-logo { height: 28px; opacity: 0.75; }
+    .footer-slogan { font-family: var(--font-display); font-size: 12px; font-weight: 300; letter-spacing: 0.18em; color: #fff; text-transform: uppercase; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer-links a { font-size: 12px; color: #fff; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--fg-2); }
+    .footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .footer-copy { font-size: 11px; color: #fff; line-height: 1.5; }
+
+    /* RESPONSIVE */
+    @media (max-width: 1023px) {
+      .main-nav, .header-cta { display: none; }
+      .burger { display: flex; }
+      .sobre-grid, .ciencia-grid { grid-template-columns: 1fr; gap: 48px; }
+      .products-grid { grid-template-columns: repeat(2,1fr); }
+      .diff-grid { grid-template-columns: repeat(2,1fr); }
+      .mvv-micro { grid-template-columns: 48px minmax(0,1fr); grid-template-rows: auto auto; gap: 4px 20px; }
+      .mvv-num { font-size: 36px; }
+      .mvv-title { padding-top: 0; grid-column: 2; grid-row: 1; }
+      .mvv-body { grid-column: 1 / -1; margin-top: 12px; }
+    }
+    @media (max-width: 639px) {
+      #hero { min-height: 82svh; }
+      #hero::after {
+        background: radial-gradient(ellipse 60% 70% at 80% 40%, rgba(41,123,232,0.04) 0%, transparent 65%),
+                    linear-gradient(to bottom, var(--bg) 0%, transparent 12%);
+      }
+      .pilar-name { line-height: 1.2; }
+      .hero-content { padding-block: clamp(80px,12vh,100px) clamp(40px,6vh,60px); }
+      .products-grid { grid-template-columns: 1fr; }
+      .diff-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .footer-top { flex-direction: column; align-items: flex-start; }
+      .footer-bottom { flex-direction: column; }
+      .mvv-micro { grid-template-columns: minmax(0,1fr); gap: 16px 0; }
+      .mvv-head { display: flex; align-items: center; justify-content: center; gap: 14px; }
+      .mvv-num { font-size: 22px; opacity: 0.9; padding-top: 0; }
+      .mvv-title { padding-top: 0; grid-column: auto; grid-row: auto; text-align: center; }
+      .mvv-body { grid-column: 1; margin-top: 4px; }
+      .pilares-track { gap: 24px; }
+    }
+    @media (max-width: 639px) { .desk-br { display: none; } .hero-h1-desktop { display: none; } .hero-h1-mobile { display: block; } }
+    @media (max-width: 479px) { .hero-h1 { font-size: clamp(38px,13vw,58px); } .stats-grid { grid-template-columns: 1fr; } .sub-mobile-br { display: inline; } }
+  </style>
+</head>
+<body>
+
+<header id="site-header" role="banner">
+  <div class="container header-inner">
+    <a href="#hero" aria-label="Zenthera Biopharma — início">
+      <img src="mrk3dgp0-logo-horizontal.png" alt="Zenthera Biopharma" class="logo-img">
+    </a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#ciencia">Ciência</a>
+      <a href="#missao">Missão</a>
+      <a href="#cta-final">Contato</a>
+    </nav>
+    <a href="#cta-final" class="btn btn-primary header-cta" style="font-size:12px;">Falar com especialista</a>
+    <button class="burger" id="burger-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-overlay">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<nav class="mobile-nav-overlay" id="mobile-overlay" aria-label="Menu mobile">
+  <button class="close-btn" id="close-btn" aria-label="Fechar menu">&times;</button>
+  <a href="#sobre">Sobre</a>
+  <a href="#produtos">Produtos</a>
+  <a href="#ciencia">Ciência</a>
+  <a href="#missao">Missão</a>
+</nav>
+
+<main>
+
+<section id="hero" aria-labelledby="hero-h1">
+  <video class="hero-bg-video" autoplay muted loop playsinline aria-hidden="true">
+    <source src="mrjkprg6-0_Molecule_Cluster_1920x1080.mp4" type="video/mp4">
+  </video>
+  <div class="container">
+    <div class="hero-content">
+      <h1 id="hero-h1" class="hero-h1">
+        <span class="hero-h1-desktop"><span class="nowrap">A evolução da</span><br><span class="nowrap">sua saúde começa</span><br><span class="nowrap">na <em>ciência.</em></span></span><span class="hero-h1-mobile">A evolução<br> da sua saúde<br> começa na<br> <em>ciência.</em></span>
+      </h1>
+      <p class="hero-sub">A ZENTHERA BIOPHARMA<br class="sub-mobile-br"> une biotecnologia de ponta, curadoria<br class="sub-mobile-br"> científica e atendimento personalizado<br class="sub-mobile-br"> para uma nova era em longevidade,<br class="sub-mobile-br"> performance e bem-estar.</p>
+      <div class="hero-ctas">
+        <a href="#produtos" class="btn btn-primary">Conheça nossas soluções</a>
+        <a href="#cta-final" class="btn btn-outline">Falar com especialista</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pilares" aria-label="Pilares Zenthera Biopharma">
+  <div class="pilares-marquee">
+    <div class="pilares-track">
+      <div class="pilar"><p class="pilar-name">Ciência</p><p class="pilar-desc"><span class="nowrap">Decisões guiadas</span><br><span class="nowrap">por evidência</span></p></div>
+      <div class="pilar"><p class="pilar-name">Inovação</p><p class="pilar-desc"><span class="nowrap">Tecnologia na fronteira</span><br><span class="nowrap">da biotecnologia</span></p></div>
+      <div class="pilar"><p class="pilar-name">Longevidade</p><p class="pilar-desc"><span class="nowrap">Viver mais</span><br><span class="nowrap">e melhor</span></p></div>
+      <div class="pilar"><p class="pilar-name">Performance</p><p class="pilar-desc"><span class="nowrap">Otimização física</span><br><span class="nowrap">e metabólica</span></p></div>
+      <div class="pilar"><p class="pilar-name">Regeneração</p><p class="pilar-desc"><span class="nowrap">Renovação</span><br><span class="nowrap">celular</span></p></div>
+      <div class="pilar"><p class="pilar-name">Bem-estar</p><p class="pilar-desc"><span class="nowrap">Equilíbrio e qualidade</span><br><span class="nowrap">de vida</span></p></div>
+      <div class="pilar" aria-hidden="true"><p class="pilar-name">Ciência</p><p class="pilar-desc"><span class="nowrap">Decisões guiadas</span><br><span class="nowrap">por evidência</span></p></div>
+      <div class="pilar" aria-hidden="true"><p class="pilar-name">Inovação</p><p class="pilar-desc"><span class="nowrap">Tecnologia na fronteira</span><br><span class="nowrap">da biotecnologia</span></p></div>
+      <div class="pilar" aria-hidden="true"><p class="pilar-name">Longevidade</p><p class="pilar-desc"><span class="nowrap">Viver mais</span><br><span class="nowrap">e melhor</span></p></div>
+      <div class="pilar" aria-hidden="true"><p class="pilar-name">Performance</p><p class="pilar-desc"><span class="nowrap">Otimização física</span><br><span class="nowrap">e metabólica</span></p></div>
+      <div class="pilar" aria-hidden="true"><p class="pilar-name">Regeneração</p><p class="pilar-desc"><span class="nowrap">Renovação</span><br><span class="nowrap">celular</span></p></div>
+      <div class="pilar" aria-hidden="true"><p class="pilar-name">Bem-estar</p><p class="pilar-desc"><span class="nowrap">Equilíbrio e qualidade</span><br><span class="nowrap">de vida</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre" aria-labelledby="sobre-h2">
+  <div class="container sobre-grid">
+    <div>
+      <h2 id="sobre-h2" class="section-h2 fade-up" style="margin-bottom:24px;">
+        Mais que produtos.<br>Um novo conceito de saúde.
+      </h2>
+      <p class="section-body fade-up d1">
+        A ZENTHERA BIOPHARMA nasce para democratizar o acesso às mais
+        avançadas tecnologias da medicina e da biotecnologia mundial.
+        Selecionamos, desenvolvemos e disponibilizamos soluções de alta
+        qualidade para transformação metabólica, regeneração e otimização
+        da saúde, sempre com base em ciência, inovação e excelência.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="produtos" aria-labelledby="produtos-h2">
+  <div class="container">
+    <div class="section-header">
+      <h2 id="produtos-h2" class="section-h2 fade-up">Soluções para cada dimensão da saúde</h2>
+    </div>
+    <div class="products-grid" role="list">
+      <article class="product-card fade-up" role="listitem">
+        <div class="product-image"><img src="mrk3wrnp-front-view-young-female-with-fit-body-shirt-jeans-white-wall.jpg" alt="Linha Metabólica" loading="lazy"></div>
+        <span class="product-num">01</span>
+        <h3 class="product-name">Metabólica</h3>
+        <p class="product-tagline">Transformação metabólica e equilíbrio.</p>
+        <p class="product-compounds"><strong>Compostos:</strong><br>THIRZE · RETATH · Blend THIRZE + RETATH</p>
+        <p class="product-footnote">Disponível mediante avaliação e acompanhamento profissional.</p>
+      </article>
+      <article class="product-card fade-up d1" role="listitem">
+        <div class="product-image"><img src="mrk3xz49-beautiful-young-woman-trying-beauty-products.jpg" alt="Linha Regenerativa" loading="lazy"></div>
+        <span class="product-num">02</span>
+        <h3 class="product-name">Regenerativa</h3>
+        <p class="product-tagline">Recuperação e renovação dos tecidos.</p>
+        <p class="product-compounds"><strong>Compostos:</strong><br>BPC-157 · TB-500</p>
+        <p class="product-footnote">Disponível mediante avaliação e acompanhamento profissional.</p>
+      </article>
+      <article class="product-card fade-up d2" role="listitem">
+        <div class="product-image"><img src="mrk3zypc-woman-with-red-hair-is-standing-front-white-background.jpg" alt="Linha Estética &amp; Capilar" loading="lazy"></div>
+        <span class="product-num">03</span>
+        <h3 class="product-name">Estética &amp; Capilar</h3>
+        <p class="product-tagline">Saúde da pele e dos cabelos.</p>
+        <p class="product-compounds"><strong>Compostos:</strong><br>GHK-Cu · AHK-Cu</p>
+        <p class="product-footnote">Disponível mediante avaliação e acompanhamento profissional.</p>
+      </article>
+      <article class="product-card fade-up d3" role="listitem">
+        <div class="product-image"><img src="mrk4165r-full-shot-senior-couple-seaside.jpg" alt="Linha Longevidade" loading="lazy"></div>
+        <span class="product-num">04</span>
+        <h3 class="product-name">Longevidade</h3>
+        <p class="product-tagline">Tecnologias para envelhecer com saúde.</p>
+        <p class="product-compounds"><strong>Compostos:</strong><br>NAD+ · MOTS-C · Epithalon</p>
+        <p class="product-footnote">Disponível mediante avaliação e acompanhamento profissional.</p>
+      </article>
+      <article class="product-card fade-up d4" role="listitem">
+        <div class="product-image"><img src="mrk42yi8-people-doing-sport-gym.jpg" alt="Linha Performance" loading="lazy"></div>
+        <span class="product-num">05</span>
+        <h3 class="product-name">Performance</h3>
+        <p class="product-tagline">Composição corporal e vitalidade.</p>
+        <p class="product-compounds"><strong>Compostos:</strong><br>Tesamorelina · CJC-1295 + Ipamorelina</p>
+        <p class="product-footnote">Disponível mediante avaliação e acompanhamento profissional.</p>
+      </article>
+      <article class="product-card fade-up d5" role="listitem">
+        <div class="product-image"><img src="mrk447w2-man-woman-are-walking-down-street-both-wearing-black-blue-shorts.jpg" alt="Linha Qualidade de Vida" loading="lazy"></div>
+        <span class="product-num">06</span>
+        <h3 class="product-name">Qualidade de Vida</h3>
+        <p class="product-tagline">Bem-estar, disposição e equilíbrio.</p>
+        <p class="product-compounds"><strong>Compostos:</strong><br>PT-141 · Semax · Selank</p>
+        <p class="product-footnote">Disponível mediante avaliação e acompanhamento profissional.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="diferenciais" aria-labelledby="diff-h2">
+  <div class="container">
+    <div class="section-header">
+      <h2 id="diff-h2" class="section-h2 fade-up">O que nos diferencia</h2>
+    </div>
+    <div class="diff-grid">
+      <div class="diff-card fade-up">
+        <div class="diff-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+        <h3 class="diff-title">Curadoria científica especializada</h3>
+        <p class="diff-body">Cada solução é rigorosamente selecionada com base nas mais recentes evidências da biotecnologia mundial.</p>
+      </div>
+      <div class="diff-card fade-up d1">
+        <div class="diff-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg></div>
+        <h3 class="diff-title">Atendimento personalizado</h3>
+        <p class="diff-body">Cada protocolo é desenvolvido sob medida para o perfil, objetivos e biometria de cada paciente.</p>
+      </div>
+      <div class="diff-card fade-up d2">
+        <div class="diff-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <h3 class="diff-title">Estrutura premium</h3>
+        <p class="diff-body">Infraestrutura de alto padrão, processos certificados e controle de qualidade em cada etapa.</p>
+      </div>
+      <div class="diff-card fade-up d3">
+        <div class="diff-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <h3 class="diff-title">Foco em resultados reais</h3>
+        <p class="diff-body">Protocolos orientados a resultados mensuráveis, com acompanhamento contínuo e ajuste fino.</p>
+      </div>
+      <div class="diff-card fade-up d4">
+        <div class="diff-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <h3 class="diff-title">Presença internacional</h3>
+        <p class="diff-body">Acesso direto às tecnologias desenvolvidas nos maiores centros de pesquisa do mundo.</p>
+      </div>
+      <div class="diff-card fade-up d5">
+        <div class="diff-icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <h3 class="diff-title">Integração saúde + longevidade + performance</h3>
+        <p class="diff-body">Uma abordagem integrativa que conecta todos os pilares do bem-estar humano em um sistema coeso.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ciencia" aria-labelledby="ciencia-h2">
+  <div class="container ciencia-grid">
+    <div>
+      <h2 id="ciencia-h2" class="section-h2 fade-up" style="margin-bottom:24px;">
+        Compromisso com a ciência e a segurança.
+      </h2>
+      <p class="section-body fade-up d1">
+        Cada solução é selecionada com rigor técnico e fundamentada em
+        conhecimento científico. Inovação responsável e transparência são
+        a base de uma saúde de verdade.
+      </p>
+    </div>
+    <ul class="ciencia-values-list fade-up d2">
+      <li>Rigor técnico na seleção de cada solução</li>
+      <li>Fundamentação em conhecimento científico atualizado</li>
+      <li>Inovação responsável e transparência em todas as etapas</li>
+      <li>Rastreabilidade e controle de qualidade premium</li>
+      <li>Acompanhamento profissional em todos os protocolos</li>
+      <li>Compromisso com a segurança do paciente acima de tudo</li>
+    </ul>
+  </div>
+</section>
+
+<section id="missao" aria-labelledby="missao-h2">
+  <div class="container">
+    <h2 id="missao-h2" class="sr-only">Missão · Visão · Valores</h2>
+
+    <div class="mvv-micro fade-up">
+      <div class="mvv-head">
+        <span class="mvv-num">01</span>
+        <h3 class="mvv-title">Missão</h3>
+      </div>
+      <div class="mvv-body">
+        <div class="mvv-card">
+          <div class="mvv-card-dots"><span></span><span></span><span></span></div>
+          <div class="mvv-carousel" data-autoplay="4800">
+            <div class="mvv-slides">
+              <div class="mvv-slide"><p class="mvv-text">Democratizar o acesso às mais avançadas soluções em saúde.</p></div>
+              <div class="mvv-slide"><p class="mvv-text">Transformação metabólica, regeneração e otimização da saúde.</p></div>
+              <div class="mvv-slide"><p class="mvv-text">Longevidade e resultados reais com base em ciência.</p></div>
+            </div>
+            <div class="mvv-dots" role="tablist" aria-label="Slides — Missão"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mvv-micro fade-up d1">
+      <div class="mvv-head">
+        <span class="mvv-num">02</span>
+        <h3 class="mvv-title">Visão</h3>
+      </div>
+      <div class="mvv-body">
+        <div class="mvv-card">
+          <div class="mvv-card-dots"><span></span><span></span><span></span></div>
+          <div class="mvv-carousel" data-autoplay="0">
+            <div class="mvv-slides">
+              <div class="mvv-slide"><p class="mvv-text">Ser referência internacional em biotecnologia aplicada à saúde humana.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mvv-micro fade-up d2">
+      <div class="mvv-head">
+        <span class="mvv-num">03</span>
+        <h3 class="mvv-title">Valores</h3>
+      </div>
+      <div class="mvv-body">
+        <div class="mvv-card">
+          <div class="mvv-card-dots"><span></span><span></span><span></span></div>
+          <div class="mvv-carousel" data-autoplay="4800">
+            <div class="mvv-slides">
+              <div class="mvv-slide"><p class="mvv-text">Ética, transparência, ciência e segurança.</p></div>
+              <div class="mvv-slide"><p class="mvv-text">Inovação, excelência, respeito ao cliente e evolução contínua.</p></div>
+            </div>
+            <div class="mvv-dots" role="tablist" aria-label="Slides — Valores"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cta-final" aria-labelledby="cta-h2">
+  <video class="cta-bg-video" autoplay muted loop playsinline aria-hidden="true">
+    <source src="mrk39973-0_Scientist_Research_3840x2160.mp4" type="video/mp4">
+  </video>
+  <div class="container cta-content">
+    <p class="section-label">Próximo passo</p>
+    <h2 id="cta-h2" class="cta-h2 fade-up">Comece sua<br>evolução hoje.</h2>
+    <p class="cta-sub fade-up d1">Fale com nossa equipe e descubra a solução ideal para os seus objetivos.</p>
+    <div class="fade-up d2">
+      <a href="mailto:contato@zentherabiopharma.com" class="btn btn-primary" style="font-size:14px;padding:14px 36px;">Falar com especialista</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer role="contentinfo">
+  <div class="container">
+    <div class="footer-top">
+      <img src="mrk3dgp0-logo-horizontal.png" alt="Zenthera Biopharma" class="footer-logo">
+      <p class="footer-slogan">Ciência. Evolução. Longevidade.</p>
+      <nav class="footer-links" aria-label="Links institucionais">
+        <a href="https://www.zentherabiopharma.com" target="_blank" rel="noopener">zentherabiopharma.com</a>
+        <a href="#cta-final">Contato</a>
+        <a href="#" aria-label="Redes sociais">Redes</a>
+        <a href="#" aria-label="Aviso legal">Aviso legal</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Zenthera Biopharma. Todos os direitos reservados.</p>
+      <p class="footer-copy">As informações deste site têm caráter informativo e não substituem orientação médica.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const burgerBtn = document.getElementById('burger-btn');
+  const mobileNav = document.getElementById('mobile-overlay');
+  const closeBtn  = document.getElementById('close-btn');
+
+  function openMenu() { mobileNav.classList.add('open'); burgerBtn.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; }
+  function closeMenu() { mobileNav.classList.remove('open'); burgerBtn.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+
+  burgerBtn.addEventListener('click', openMenu);
+  closeBtn.addEventListener('click', closeMenu);
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', e => { if (e.key==='Escape') closeMenu(); });
+
+  const siteHeader = document.getElementById('site-header');
+  window.addEventListener('scroll', () => { siteHeader.classList.toggle('scrolled', window.scrollY > 48); }, { passive: true });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' });
+  document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+
+  (function () {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    document.querySelectorAll('.mvv-carousel').forEach((carousel) => {
+      const track  = carousel.querySelector('.mvv-slides');
+      const slides = Array.from(track.children);
+      const dots   = carousel.querySelector('.mvv-dots');
+      const count  = slides.length;
+      const wait   = parseInt(carousel.dataset.autoplay || '0', 10);
+      let index = 0, timer = null;
+
+      function render() {
+        slides.forEach((s, i) => s.classList.toggle('active', i === index));
+        if (dots) Array.from(dots.children).forEach((d, i) => {
+          d.classList.toggle('active', i === index);
+          d.setAttribute('aria-selected', i === index ? 'true' : 'false');
+        });
+      }
+      function go(i) { index = (i + count) % count; render(); }
+      function start() {
+        if (timer) clearInterval(timer);
+        if (wait > 0 && count > 1 && !reduceMotion) timer = setInterval(() => go(index + 1), wait);
+      }
+
+      if (dots && count > 1) {
+        slides.forEach((_, i) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'mvv-dot';
+          dot.setAttribute('role', 'tab');
+          dot.setAttribute('aria-label', `Slide ${i + 1} de ${count}`);
+          dot.addEventListener('click', () => { go(i); start(); });
+          dots.appendChild(dot);
+        });
+      }
+
+      render();
+      start();
+      carousel.addEventListener('mouseenter', () => timer && clearInterval(timer));
+      carousel.addEventListener('mouseleave', start);
+    });
+  })();
+
+  (function () {
+    const videos = document.querySelectorAll('.hero-bg-video, .cta-bg-video');
+    if (videos.length && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      videos.forEach(v => { v.pause(); v.removeAttribute('autoplay'); });
+    }
+  })();
+</script>
+
+</body>
+</html>
